@@ -195,7 +195,7 @@ void FRPGDatabaseEditor::SetDatabaseObject(FTabId TabId, const FAssetData& Asset
 
 	if (TabId == SRPGDatabaseEditor::CharactersTabId)
 	{
-		DatabaseData->CharactersDatabase = TSoftObjectPtr<URPGCharacters>(AssetData.ToSoftObjectPath());			
+		DatabaseData->CharactersDatabase = TSoftObjectPtr<URPGCharacters>(AssetData.ToSoftObjectPath());
 
 		if (URPGCharacters* Characters = DatabaseData->CharactersDatabase.LoadSynchronous())
 		{

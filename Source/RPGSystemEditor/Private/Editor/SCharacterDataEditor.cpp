@@ -25,6 +25,13 @@ void SCharacterDataEditor::Construct(const FArguments& InArgs, URPGDatabase* InD
 	CharactersDatabase = InDatabase->CharactersDatabase.LoadSynchronous();
 	ClassesDatabase = InDatabase->ClassesDatabase.LoadSynchronous();
 
+	// Initial Character database, there should always be one item inside.
+	if (CharactersDatabase->Characters.Num() == 0)
+	{
+		CharactersDatabase->Characters.Add(FRPGCharacterData());
+		MarkDirty();
+	}
+
 	SelectData(0);
 	RefreshClassOptions();
 
@@ -75,7 +82,14 @@ void SCharacterDataEditor::SelectData(int32 DataIndex)
 {
 	if (CharactersDatabase)
 	{
-		CharacterData = &CharactersDatabase->Characters[DataIndex];
+		if (CharactersDatabase->Characters.Num() > DataIndex)
+		{
+			CharacterData = &CharactersDatabase->Characters[DataIndex];
+		}
+		else
+		{
+			CharacterData = new FRPGCharacterData();
+		}
 	}
 }
 
@@ -128,7 +142,7 @@ TSharedRef<SWidget> SCharacterDataEditor::BuildGeneralSection()
 				[
 					TextField(
 						FText::FromString(TEXT("Unique Id")),
-						[this]() { return FText::FromName(CharacterData->RPGCharacterId); },
+						[this]() { return FText::FromName(CharacterData != nullptr? CharacterData->RPGCharacterId : ""); },
 						[this](const FText& NewText)
 						{
 							MarkDirty();
@@ -142,7 +156,7 @@ TSharedRef<SWidget> SCharacterDataEditor::BuildGeneralSection()
 				[
 					TextField(
 						FText::FromString(TEXT("Name")),
-						[this]() { return FText::FromString(CharacterData->RPGCharacterName); },
+						[this]() { return FText::FromString(CharacterData != nullptr? CharacterData->RPGCharacterName : ""); },
 						[this](const FText& NewText)
 						{
 							MarkDirty();
@@ -156,7 +170,7 @@ TSharedRef<SWidget> SCharacterDataEditor::BuildGeneralSection()
 				[
 					TextField(
 						FText::FromString(TEXT("Nickname")),
-						[this]() { return FText::FromString(CharacterData->Nickname); },
+						[this]() { return FText::FromString(CharacterData != nullptr ? CharacterData->Nickname : ""); },
 						[this](const FText& NewText)
 						{
 							MarkDirty();

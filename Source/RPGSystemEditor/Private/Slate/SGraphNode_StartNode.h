@@ -4,7 +4,7 @@
 #include "SGraphNode.h"
 #include "SNodePanel.h"
 
-class UStartGraphNode;
+class URPGStartGraphNode;
 
 class SGraphNode_StartNode : public SGraphNode
 {

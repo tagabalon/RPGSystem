@@ -47,7 +47,7 @@ public:
 
 #if WITH_EDITORONLY_DATA
 	UPROPERTY()
-	FVector2D EditorPosition;
+	FVector2f EditorPosition;
 #endif // WITH_EDITORONLY_DATA
 
 #if WITH_EDITOR

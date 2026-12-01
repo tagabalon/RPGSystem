@@ -113,7 +113,7 @@ FText SGraphNode_RPGCommand::GetTitleText() const
 #endif
 }
 
-void SGraphNode_RPGCommand::MoveTo(const FVector2D& NewPosition, FNodeSet& NodeFilter, bool bMarkDirty)
+void SGraphNode_RPGCommand::MoveTo(const FVector2f& NewPosition, FNodeSet& NodeFilter, bool bMarkDirty)
 {
 	SGraphNode::MoveTo(NewPosition, NodeFilter, bMarkDirty);
 	const URPGCommandGraphNode* RPGNode = Cast<URPGCommandGraphNode>(GraphNode);
